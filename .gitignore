@@ -1,4 +1,5 @@
 .env
+ofertas.db
 .venv/
 __pycache__/
 *.pyc

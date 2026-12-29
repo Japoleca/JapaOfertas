@@ -1,2 +1,5 @@
+python-telegram-bot[job-queue]==22.8   # inclui APScheduler (agendador do loop)
+anthropic==2.25.0                       # IA (Claude Haiku 5.5) que escreve os anúncios
 requests>=2.32
 python-dotenv>=1.0
+tzdata                                  # fuso horário America/Sao_Paulo no Windows

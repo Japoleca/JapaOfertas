@@ -1,10 +1,14 @@
-"""Envia ofertas de exemplo para o TELEGRAM_CHAT_ID configurado no .env."""
+"""Envia ofertas de exemplo direto para o TELEGRAM_CHAT_ID (sem passar pela fila).
+
+Útil só para testar o visual. O bot de verdade é o bot.py.
+"""
 
 from oferta import Oferta
 from telegram_api import CHAT_ID, TelegramError, enviar_foto, enviar_texto
 
 OFERTAS_TESTE = [
     Oferta(
+        categoria="moda",
         titulo="Peita da Mash",
         subtitulo="38 conto cada",
         produto="Kit 2 Camisetas Raglan Manga Curta Masculina Mash",
@@ -12,15 +16,16 @@ OFERTAS_TESTE = [
         preco_por=76,
         cupom="resgate o cupom de R$15 OFF",
         link="https://meli.la/1zFpG1U",
-        foto_url="https://picsum.photos/seed/japa1/800/800",
+        foto="https://picsum.photos/seed/japa1/800/800",
     ),
     Oferta(
+        categoria="casa",
         titulo="Pra deixar a pia mais organizada",
         produto="Escorredor Louça Pratos Organizador Suspenso 65x26x80cm",
         preco_de=323,
         preco_por=80,
         link="https://meli.la/25WtqKX",
-        foto_url="https://picsum.photos/seed/japa2/800/800",
+        foto="https://picsum.photos/seed/japa2/800/800",
     ),
 ]
 
@@ -33,8 +38,8 @@ def main():
     for oferta in OFERTAS_TESTE:
         texto = oferta.mensagem()
         try:
-            if oferta.foto_url:
-                enviar_foto(oferta.foto_url, texto)
+            if oferta.foto:
+                enviar_foto(oferta.foto, texto)
             else:
                 enviar_texto(texto)
             print(f"✅ Enviada: {oferta.titulo}")
